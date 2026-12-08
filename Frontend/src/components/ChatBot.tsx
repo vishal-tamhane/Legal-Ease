@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { sendChat } from '@/services/chat';
+import { MarkdownMessage } from '@/components/Chat/MarkdownMessage';
 import { MessageCircle, X, Send } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -94,7 +95,11 @@ export function ChatBot() {
                         : 'bg-gray-100 dark:bg-gray-700'
                     }`}
                   >
-                    {message.content}
+                    {message.role === 'assistant' ? (
+                      <MarkdownMessage content={message.content} />
+                    ) : (
+                      <span className="whitespace-pre-wrap break-words">{message.content}</span>
+                    )}
                   </div>
                 </div>
               ))}

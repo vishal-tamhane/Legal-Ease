@@ -1,47 +1,47 @@
 import React, { useEffect } from 'react';
-import { IconType } from 'react-icons';
-import { FileText, Users, MessageSquare, Calendar, Search, Lock } from 'lucide-react';
+import { FileText, MessageSquare, Search, Lock, Video, Sparkles, type LucideIcon } from 'lucide-react';
 
 interface Feature {
-  icon: IconType;
+  icon: LucideIcon;
   title: string;
   description: string;
+  /** In-page anchor such as #nyaya-rag */
   link?: string;
 }
 
+// What Legal-Ease does, plus the Nyaya-RAG legal assistant
 const features: Feature[] = [
   {
     icon: FileText,
-    title: "Case Management",
-    description: "File cases online, track status, and manage documents in one place.",
-  },
-  {
-    icon: Users,
-    title: "User Roles",
-    description: "Tailored interfaces for different legal professionals.",
-  },
-  {
-    icon: MessageSquare,
-    title: "Dispute Resolution",
-    description: "Virtual mediation with AI-assisted tools.",
-    link: "https://presolv360.com/"
-  },
-  {
-    icon: Calendar,
-    title: "Smart Scheduling",
-    description: "AI-optimized court schedules and reminders.",
+    title: "Case Management & E-Filing",
+    description: "File cases online, follow every hearing through to the judgment, and keep documents in one place.",
   },
   {
     icon: Search,
-    title: "Legal Research",
-    description: "NLP-powered case law analysis.",
+    title: "Find a Lawyer",
+    description: "Litigants find verified lawyers by type of case and district, then prepare the case together.",
+  },
+  {
+    icon: Video,
+    title: "Virtual Hearings",
+    description: "Judges schedule online hearings; the parties get an invite and join a secure video call.",
+  },
+  {
+    icon: MessageSquare,
+    title: "Lawyer–Client Chat",
+    description: "Real-time messaging on each case, private to the lawyer and their client.",
   },
   {
     icon: Lock,
-    title: "Secure Auth",
-    description: "JWT authentication with RBAC controls.",
+    title: "Role-Based Access",
+    description: "Judges, lawyers, litigants and admins each see only their own cases. Judges and lawyers are verified.",
   },
-  // Add other features here...
+  {
+    icon: Sparkles,
+    title: "Nyaya-RAG Legal Assistant",
+    description: "IPC → BNS and the new criminal laws, answered with citations.",
+    link: "#nyaya-rag",
+  },
 ];
 
 export function Features() {
@@ -56,8 +56,8 @@ export function Features() {
   }, []);
 
   const handleFeatureClick = (link?: string) => {
-    if (link) {
-      window.open(link, '_blank');
+    if (link?.startsWith('#')) {
+      document.getElementById(link.slice(1))?.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -71,7 +71,7 @@ export function Features() {
 
       <div className="container mx-auto px-4 relative">
         <div className="max-w-3xl mx-auto text-center mb-16">
-        <h2 class="text-4xl font-bold mb-4 text-gray-800 dark:bg-gradient-to-r dark:from-primary dark:to-blue-600 dark:bg-clip-text dark:text-transparent">
+        <h2 className="text-4xl font-bold mb-4 text-gray-800 dark:bg-gradient-to-r dark:from-primary dark:to-blue-600 dark:bg-clip-text dark:text-transparent">
             Modern Legal Platform
           </h2>
           <p className="text-lg text-muted-foreground">

@@ -11,9 +11,9 @@ const Meeting = require('../models/Meeting');
 // Demo data
 const demoUsers = [
   {
-    email: 'judge1@court.gov',
+    email: 'suresh.judge@legalease.test',
     password: 'demo123',
-    fullName: 'Judge Sarah Williams',
+    fullName: 'Suresh Judge',
     role: 'judge',
     profile: {
       phoneNumber: '+1-555-0101',
@@ -23,9 +23,9 @@ const demoUsers = [
     }
   },
   {
-    email: 'judge2@court.gov',
+    email: 'mahesh.judge@legalease.test',
     password: 'demo123',
-    fullName: 'Judge Michael Chen',
+    fullName: 'Mahesh Judge',
     role: 'judge',
     profile: {
       phoneNumber: '+1-555-0102',
@@ -35,9 +35,9 @@ const demoUsers = [
     }
   },
   {
-    email: 'lawyer1@lawfirm.com',
+    email: 'arjun.lawyer@legalease.test',
     password: 'demo123',
-    fullName: 'Attorney Jennifer Davis',
+    fullName: 'Arjun Lawyer',
     role: 'lawyer',
     profile: {
       phoneNumber: '+1-555-0201',
@@ -53,9 +53,9 @@ const demoUsers = [
     }
   },
   {
-    email: 'lawyer2@associates.com',
+    email: 'karan.lawyer@legalease.test',
     password: 'demo123',
-    fullName: 'Attorney Robert Johnson',
+    fullName: 'Karan Lawyer',
     role: 'lawyer',
     profile: {
       phoneNumber: '+1-555-0202',
@@ -70,9 +70,9 @@ const demoUsers = [
     }
   },
   {
-    email: 'plaintiff1@email.com',
+    email: 'ram.litigant@legalease.test',
     password: 'demo123',
-    fullName: 'Maria Rodriguez',
+    fullName: 'Ram Litigant',
     role: 'litigant',
     profile: {
       phoneNumber: '+1-555-0301',
@@ -80,9 +80,9 @@ const demoUsers = [
     }
   },
   {
-    email: 'defendant1@email.com',
+    email: 'shyam.litigant@legalease.test',
     password: 'demo123',
-    fullName: 'John Smith',
+    fullName: 'Shyam Litigant',
     role: 'litigant',
     profile: {
       phoneNumber: '+1-555-0302',
@@ -90,9 +90,9 @@ const demoUsers = [
     }
   },
   {
-    email: 'admin@legalease.com',
+    email: 'amit.admin@legalease.test',
     password: 'demo123',
-    fullName: 'Admin User',
+    fullName: 'Amit Admin',
     role: 'admin',
     profile: {
       phoneNumber: '+1-555-0001',
@@ -104,7 +104,7 @@ const demoUsers = [
 const demoCases = [
   {
     litigant: {
-      name: 'Maria Rodriguez',
+      name: 'Ram Litigant',
       mobileNumber: '+1-555-301-0001',
       aadharNumber: '123456789012',
       address: '555 Main Street, Legal City',
@@ -118,7 +118,7 @@ const demoCases = [
       dateOfAction: new Date('2024-01-10'),
       subject: 'Construction defects causing property damage',
       valuation: '$50,000',
-      causeAgainstWhom: 'Smith Construction Co.',
+      causeAgainstWhom: 'Shinde Constructions Pvt. Ltd.',
       actDetails: 'Breach of construction contract',
       sectionDetails: 'Section 73 of Indian Contract Act',
       relief: 'Compensation for damages and repair costs'
@@ -129,7 +129,7 @@ const demoCases = [
   },
   {
     litigant: {
-      name: 'John Smith',
+      name: 'Shyam Litigant',
       mobileNumber: '+1-555-302-0002',
       aadharNumber: '123456789013',
       address: '777 Oak Avenue, Legal City',
@@ -143,7 +143,7 @@ const demoCases = [
       dateOfAction: new Date('2024-01-25'),
       subject: 'Theft of retail merchandise',
       valuation: '$2,500',
-      causeAgainstWhom: 'State vs David Thompson',
+      causeAgainstWhom: 'State vs Rahul Verma',
       actDetails: 'Theft under Section 379 IPC',
       sectionDetails: 'Section 379 of Indian Penal Code',
       relief: 'Criminal prosecution'
@@ -154,7 +154,7 @@ const demoCases = [
   },
   {
     litigant: {
-      name: 'Sarah Johnson',
+      name: 'Sunita Deshmukh',
       mobileNumber: '+1-555-303-0003',
       aadharNumber: '123456789014',
       address: '888 Pine Street, Legal City',
@@ -168,7 +168,7 @@ const demoCases = [
       dateOfAction: new Date('2024-03-01'),
       subject: 'Divorce proceedings with child custody',
       valuation: '$100,000',
-      causeAgainstWhom: 'Mark Johnson',
+      causeAgainstWhom: 'Ajay Deshmukh',
       actDetails: 'Irreconcilable differences',
       sectionDetails: 'Section 13 of Hindu Marriage Act',
       relief: 'Divorce decree and child custody'
@@ -179,7 +179,7 @@ const demoCases = [
   },
   {
     litigant: {
-      name: 'Tech Corp Representative',
+      name: 'Infosoft Pvt. Ltd. (Representative)',
       mobileNumber: '+1-555-304-0004',
       aadharNumber: '123456789015',
       address: '999 Business Ave, Legal City',
@@ -193,7 +193,7 @@ const demoCases = [
       dateOfAction: new Date('2023-12-15'),
       subject: 'Software licensing contract dispute',
       valuation: '$500,000',
-      causeAgainstWhom: 'DataSystems LLC',
+      causeAgainstWhom: 'DataSys Technologies Pvt. Ltd.',
       actDetails: 'Breach of software licensing agreement',
       sectionDetails: 'Section 73 of Indian Contract Act',
       relief: 'Damages and specific performance'
@@ -204,7 +204,7 @@ const demoCases = [
   },
   {
     litigant: {
-      name: 'Green Energy Solutions Rep',
+      name: 'Surya Green Energy (Representative)',
       mobileNumber: '+1-555-305-0005',
       aadharNumber: '123456789016',
       address: '111 Solar Street, Legal City',
@@ -218,7 +218,7 @@ const demoCases = [
       dateOfAction: new Date('2024-03-15'),
       subject: 'Zoning permit dispute for solar farm construction',
       valuation: '$2,000,000',
-      causeAgainstWhom: 'Local Planning Council',
+      causeAgainstWhom: 'Pune Municipal Corporation',
       actDetails: 'Unlawful denial of zoning permit',
       sectionDetails: 'Administrative Law provisions',
       relief: 'Mandamus for permit approval'
@@ -231,43 +231,43 @@ const demoCases = [
 
 const demoMeetings = [
   {
-    title: 'Rodriguez vs. Smith - Settlement Conference',
+    title: 'Ram vs. Shinde Constructions - Settlement Conference',
     caseNumber: 'CIVIL-2024-001',
     scheduledAt: new Date('2024-12-15T10:00:00Z'),
     startTime: '10:00 AM',
     duration: '90 minutes',
     participants: {
-      judge: 'judge1@court.gov',
-      lawyers: ['lawyer1@lawfirm.com', 'lawyer2@associates.com'],
-      litigants: ['plaintiff1@email.com', 'defendant1@email.com']
+      judge: 'suresh.judge@legalease.test',
+      lawyers: ['arjun.lawyer@legalease.test', 'karan.lawyer@legalease.test'],
+      litigants: ['ram.litigant@legalease.test', 'shyam.litigant@legalease.test']
     },
     meetingLink: 'meeting-civil-001-settlement',
     status: 'scheduled'
   },
   {
-    title: 'State vs. Thompson - Arraignment',
+    title: 'State vs. Verma - Arraignment',
     caseNumber: 'CRIMINAL-2024-002',
     scheduledAt: new Date('2024-12-10T14:00:00Z'),
     startTime: '2:00 PM',
     duration: '45 minutes',
     participants: {
-      judge: 'judge1@court.gov',
-      lawyers: ['lawyer2@associates.com'],
-      litigants: ['defendant1@email.com']
+      judge: 'suresh.judge@legalease.test',
+      lawyers: ['karan.lawyer@legalease.test'],
+      litigants: ['shyam.litigant@legalease.test']
     },
     meetingLink: 'meeting-criminal-002-arraignment',
     status: 'scheduled'
   },
   {
-    title: 'Johnson vs. Johnson - Mediation Session',
+    title: 'Deshmukh vs. Deshmukh - Mediation Session',
     caseNumber: 'FAMILY-2024-003',
     scheduledAt: new Date('2024-12-20T09:00:00Z'),
     startTime: '9:00 AM',
     duration: '120 minutes',
     participants: {
-      judge: 'judge2@court.gov',
-      lawyers: ['lawyer1@lawfirm.com', 'lawyer2@associates.com'],
-      litigants: ['plaintiff1@email.com', 'defendant1@email.com']
+      judge: 'mahesh.judge@legalease.test',
+      lawyers: ['arjun.lawyer@legalease.test', 'karan.lawyer@legalease.test'],
+      litigants: ['ram.litigant@legalease.test', 'shyam.litigant@legalease.test']
     },
     meetingLink: 'meeting-family-003-mediation',
     status: 'scheduled'
@@ -306,9 +306,9 @@ async function seedDatabase() {
     console.log('📁 Creating demo cases...');
     const createdCases = [];
     const byEmail = Object.fromEntries(createdUsers.map((u) => [u.email, u]));
-    const lawyers = [byEmail['lawyer1@lawfirm.com'], byEmail['lawyer2@associates.com']];
-    const litigants = [byEmail['plaintiff1@email.com'], byEmail['defendant1@email.com']];
-    const judge = byEmail['judge1@court.gov'];
+    const lawyers = [byEmail['arjun.lawyer@legalease.test'], byEmail['karan.lawyer@legalease.test']];
+    const litigants = [byEmail['ram.litigant@legalease.test'], byEmail['shyam.litigant@legalease.test']];
+    const judge = byEmail['suresh.judge@legalease.test'];
     for (const [i, caseData] of demoCases.entries()) {
       // Link each demo case to real accounts so the role-based access rules have something to show.
       // Pending cases are left without a judge so they appear in the admin's assignment queue.
@@ -359,10 +359,10 @@ async function seedDatabase() {
     console.log(`   Meetings created: ${demoMeetings.length}`);
 
     console.log('\n🔑 Demo Login Credentials:');
-    console.log('   Judge: judge1@court.gov / demo123');
-    console.log('   Lawyer: lawyer1@lawfirm.com / demo123');
-    console.log('   Litigant: plaintiff1@email.com / demo123');
-    console.log('   Admin: admin@legalease.com / demo123');
+    console.log('   Judge: suresh.judge@legalease.test / demo123');
+    console.log('   Lawyer: arjun.lawyer@legalease.test / demo123');
+    console.log('   Litigant: ram.litigant@legalease.test / demo123');
+    console.log('   Admin: amit.admin@legalease.test / demo123');
 
     process.exit(0);
   } catch (error) {

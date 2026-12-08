@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { sendChat } from '@/services/chat';
+import { MarkdownMessage } from '@/components/Chat/MarkdownMessage';
 import { Send } from 'lucide-react';
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -89,7 +90,11 @@ export function ChatPage() {
                       : 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-100'
                       }`}
                   >
-                    {message.content}
+                    {message.role === 'assistant' ? (
+                      <MarkdownMessage content={message.content} />
+                    ) : (
+                      <span className="whitespace-pre-wrap break-words">{message.content}</span>
+                    )}
                   </div>
                 </div>
               ))}

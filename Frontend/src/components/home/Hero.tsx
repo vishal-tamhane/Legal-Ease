@@ -39,10 +39,10 @@ export function Hero() {
 
       <div className="container mx-auto px-4 relative z-10 py-20 md:py-32">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center px-3 py-1 mb-6 rounded-full bg-secondary/80 backdrop-blur-sm border border-border text-sm font-medium">
+          <a href="#nyaya-rag" className="inline-flex items-center px-3 py-1 mb-6 rounded-full bg-secondary/80 backdrop-blur-sm border border-border text-sm font-medium hover:border-primary/40 transition-colors">
             <span className="mr-2 bg-primary text-primary-foreground text-xs px-2 py-0.5 rounded-full">New</span>
-            <span>Introducing AI-powered legal research</span>
-          </div>
+            <span>Nyaya-RAG: IPC → BNS, answered with citations</span>
+          </a>
 
           <h1 className="heading-xl mb-6 animate-fadeIn">
             <span className="text-primary">Justice</span> reimagined for the 
@@ -53,8 +53,8 @@ export function Hero() {
           </h1>
 
           <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto animate-slideUp" style={{ animationDelay: '0.2s' }}>
-            Streamlining case management, legal research, and dispute resolution with
-            modern technology and AI-powered tools.
+            File and track cases, find a lawyer, and attend hearings online, with an AI
+            legal assistant for India's new criminal laws.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8 animate-slideUp" style={{ animationDelay: '0.4s' }}>
@@ -82,9 +82,9 @@ export function Hero() {
             <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
               <Scale className="h-6 w-6 text-primary" />
             </div>
-            <h3 className="text-lg font-semibold mb-2">AI-Powered Tools</h3>
+            <h3 className="text-lg font-semibold mb-2">Nyaya-RAG Assistant</h3>
             <p className="text-muted-foreground text-sm">
-              Legal research, document summarization, and predictive analytics.
+              Old IPC, CrPC and Evidence Act sections mapped to BNS, BNSS and BSA, with citations.
             </p>
           </div>
           
